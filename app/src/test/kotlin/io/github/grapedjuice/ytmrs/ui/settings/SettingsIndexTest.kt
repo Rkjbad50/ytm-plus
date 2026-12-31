@@ -139,7 +139,6 @@ class SettingsIndexTest {
         assertEquals(R.string.import_playlists, finder.find("spotify").first().section.title)
         assertEquals(SettingsPage.Theme to "corner_size", first("corner"))
         assertEquals(SettingsPage.Equalizer to "mono_audio", first("mono"))
-        assertEquals(SettingsPage.Updates to "update_channel", first("nightly"))
         assertEquals(SettingsPage.LyricsSources to "lyrics_sources", first("lrclib"))
         assertEquals(SettingsPage.Hidden to "set_hidden", first("hidden artists"))
         assertEquals(SettingsPage.Theme to "animated_covers", first("animated"))

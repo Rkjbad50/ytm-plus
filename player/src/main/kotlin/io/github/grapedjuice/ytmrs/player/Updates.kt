@@ -44,12 +44,12 @@ class Updates private constructor(context: Context, val version: String) {
     private val prefs by lazy { app.getSharedPreferences("updates", Context.MODE_PRIVATE) }
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val http by lazy { YtmServices.running?.http ?: defaultHttpClient() }
-    private val files by lazy { UpdateDownload(http, "Aeri/$version") { File(app.cacheDir, "update") } }
+    private val files by lazy { UpdateDownload(http, "YTMPlus/$version") { File(app.cacheDir, "update") } }
     private val installer = UpdateInstaller(app)
 
     private val _auto = MutableStateFlow(true)
     private val _wifiOnly = MutableStateFlow(true)
-    private val _channel = MutableStateFlow(UpdateChannel.Nightly)
+    private val _channel = MutableStateFlow(UpdateChannel.Stable)
     private val _state = MutableStateFlow<UpdateState>(UpdateState.Idle)
     private val _confirm = MutableStateFlow<Intent?>(null)
 
@@ -86,7 +86,7 @@ class Updates private constructor(context: Context, val version: String) {
     private val loaded: Job = scope.launch {
         _auto.value = prefs.getBoolean(AUTO, true)
         _wifiOnly.value = prefs.getBoolean(WIFI_ONLY, true)
-        _channel.value = UpdateRules.channel(prefs.getString(CHANNEL, null), STABLE_AVAILABLE)
+        _channel.value = UpdateChannel.Stable
         // The switch there was before the channels.
         if (prefs.contains(OLD_TEST_BUILDS)) prefs.edit { remove(OLD_TEST_BUILDS) }
         val kept = kept()
@@ -391,9 +391,9 @@ class Updates private constructor(context: Context, val version: String) {
 
     companion object {
         /** Whether the Stable channel can be picked yet. */
-        const val STABLE_AVAILABLE = false
+        const val STABLE_AVAILABLE = true
 
-        private const val TAG = "aeri"
+        private const val TAG = "ytm-plus"
         private const val AUTO = "auto"
         private const val WIFI_ONLY = "wifiOnly"
         private const val CHANNEL = "channel"

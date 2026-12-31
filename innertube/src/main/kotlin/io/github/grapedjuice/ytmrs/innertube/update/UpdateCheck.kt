@@ -65,8 +65,8 @@ class RateLimited(val minutes: Int) : IOException("rate limited for $minutes min
  */
 object UpdateCheck {
     /** Where the app's releases are. They can be read without signing in once the repository is public. */
-    const val REPO = ""
-    const val RELEASES_API = ""
+    const val REPO = "Rkjbad50/ytm-plus"
+    const val RELEASES_API = "https://api.github.com/repos/Rkjbad50/ytm-plus/releases"
     private const val NIGHTLY = "-nightly."
 
     /** A tag that is a version and nothing more. */
@@ -131,7 +131,7 @@ object UpdateCheck {
     fun wanted(tag: String, current: String): Boolean = newer(tag, current)
 
     /** What a release's packages start with. */
-    private const val ASSET_APP = "aeri"
+    private const val ASSET_APP = "ytm-plus"
 
     /** The processor types a package's name can carry; one naming none runs on any. */
     private val ABIS = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")

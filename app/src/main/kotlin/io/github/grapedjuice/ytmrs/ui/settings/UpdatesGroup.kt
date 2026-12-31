@@ -37,10 +37,8 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import io.github.grapedjuice.ytmrs.R
 import io.github.grapedjuice.ytmrs.innertube.update.ReleaseNotes
-import io.github.grapedjuice.ytmrs.innertube.update.UpdateChannel
 import io.github.grapedjuice.ytmrs.innertube.update.UpdateProblem
 import io.github.grapedjuice.ytmrs.player.UpdateState
-import io.github.grapedjuice.ytmrs.player.Updates
 import io.github.grapedjuice.ytmrs.ui.AppModel
 import io.github.grapedjuice.ytmrs.ui.ConfirmAsk
 import io.github.grapedjuice.ytmrs.ui.Icons
@@ -64,7 +62,7 @@ internal val updatesSection = SettingsSection(
     title = R.string.grp_updates,
     detail = { newUpdate(it) ?: stringResource(R.string.version_is, it.services.updates.version) },
     hint = { newUpdate(it) },
-    words = "version about update updates check automatic download wifi test builds nightly beta preview channel stable alpha skip what's new install",
+    words = "version about update updates check automatic download wifi skip what's new install latest github",
 ) { UpdatesGroup(it) }
 
 /** The newer version, if there is one. */
@@ -87,7 +85,6 @@ private fun UpdatesGroup(model: AppModel) {
     val state by updates.state.collectAsState()
     val auto by updates.auto.collectAsState()
     val wifiOnly by updates.wifiOnly.collectAsState()
-    val channel by updates.channel.collectAsState()
     // What happens shows here, so no notification comes meanwhile.
     LifecycleStartEffect(updates) {
         updates.watching = true
@@ -157,19 +154,7 @@ private fun UpdatesGroup(model: AppModel) {
         Toggle(stringResource(R.string.automatic_updates), stringResource(R.string.automatic_updates_detail), auto) { updates.setAuto(it) }
         Divider()
         Toggle(stringResource(R.string.update_wifi_only), stringResource(R.string.update_wifi_only_detail), wifiOnly, enabled = auto) { updates.setWifiOnly(it) }
-        Divider()
-        Opt(stringResource(R.string.update_channel), stringResource(R.string.update_channel_detail)) {
-            Segmented(
-                UpdateChannel.entries.map { stringResource(channelName(it)) }, channel.ordinal,
-                disabled = if (Updates.STABLE_AVAILABLE) emptySet() else setOf(UpdateChannel.Stable.ordinal),
-            ) { updates.setChannel(UpdateChannel.entries[it]) }
-        }
     }
-}
-
-private fun channelName(channel: UpdateChannel): Int = when (channel) {
-    UpdateChannel.Stable -> R.string.update_channel_stable
-    UpdateChannel.Nightly -> R.string.update_channel_nightly
 }
 
 /** The newer version, if there is one, for the Updates row of the Settings list. */
