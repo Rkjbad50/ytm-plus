@@ -11,7 +11,7 @@ import java.io.File
 class SettingsIndexTest {
     /** The file of each page and of each group on one, by its name. */
     private val files: Map<String, String> = File("src/main/kotlin/io/github/grapedjuice/ytmrs/ui/settings").listFiles { f -> f.extension == "kt" }!!
-        .filter { it.name !in setOf("SettingsParts.kt", "SettingsScreen.kt", "SettingsSections.kt", "SettingsIndex.kt", "SettingsFind.kt") }
+        .filter { it.name !in setOf("SettingsParts.kt", "SettingsScreen.kt", "SettingsSections.kt", "SettingsIndex.kt", "SettingsFind.kt", "ComputerPage.kt", "DiscordPage.kt") }
         .associate { it.name to it.readText().replace("\r\n", "\n") }
 
     /** Every string of the app, by its name. */
@@ -54,6 +54,9 @@ class SettingsIndexTest {
         "link_share_settings", "link_share_sources", "link_share_plays",
         // Under ListenBrainz.
         "listenbrainz_token_link",
+        // Developer options info & log actions: found by "Developer options".
+        "dev_app_name", "dev_package", "dev_active_stream", "dev_network", "dev_track_id",
+        "dev_offline_downloads", "dev_copy_logs", "dev_clear_logs",
     )
 
     /** Rows whose name is not fixed (a song's, a device's), by file; the entry that finds them beside each. */
@@ -61,7 +64,6 @@ class SettingsIndexTest {
         "AccountPage.kt" to listOf("ch.name"), // grp_channels
         "AppearanceGroups.kt" to listOf("stringResource(b.title())"), // grp_background
         "BackupGroup.kt" to listOf("name"), // backup_now
-        "ComputerPage.kt" to listOf("stringResource(status)", "PlaceIcons.Computer"), // link_page, link_pair
         "ContentPage.kt" to listOf("stringResource(title)"), // each ListToggle's own
         "HeadphonesPage.kt" to listOf("h.name"), // headphone_presets
         "LicensesPage.kt" to listOf("Icons.Shield"), // licenses: the license texts' rows
@@ -171,13 +173,13 @@ class SettingsIndexTest {
         assertTrue(pages("sound").containsAll(setOf(SettingsPage.AudioQuality, SettingsPage.Equalizer, SettingsPage.Speed)))
         // The page without one is Import playlists, which opens its own.
         assertEquals(setOf(SettingsPage.History, SettingsPage.Backup, null), pages("your data"))
-        assertEquals(setOf(SettingsPage.Computer, SettingsPage.Connections), pages("connections"))
+        assertEquals(setOf(SettingsPage.Connections), pages("connections"))
     }
 
     /** A page and the setting on it with the same name are one row, which rings the setting. */
     @Test
     fun aPageAndItsNamesakeAreFoundOnce() {
-        for (name in listOf("audio_quality", "equalizer", "speed_and_effects", "set_hidden", "home_sections", "sources", "link_page")) {
+        for (name in listOf("audio_quality", "equalizer", "speed_and_effects", "set_hidden", "home_sections", "sources")) {
             val hits = finder.find(strings.getValue(name)).filter { (it.entry?.title ?: it.section.title) == id(name) }
             assertEquals(name, 1, hits.size)
             assertEquals(name, id(name), hits.single().entry?.title)

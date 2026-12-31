@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings › Developer options -->
+    <string name="dev_detail">Stream info, cache &amp; JioSaavn controls</string>
+    <string name="dev_grp_app">App</string>
+    <string name="dev_app_name">YTM Plus</string>
+    <string name="dev_version_detail">v%1$s (build %2$d)</string>
+    <string name="dev_package">Package</string>
+
+    <string name="dev_grp_playback">Live Playback</string>
+    <string name="dev_active_stream">Active stream</string>
+    <string name="dev_origin_external">External</string>
+    <string name="dev_origin_yt_premium">YouTube Premium</string>
+    <string name="dev_origin_yt">YouTube</string>
+    <string name="dev_origin_offline">Offline</string>
+    <string name="dev_origin_idle">Idle</string>
+    <string name="dev_nothing_playing">Nothing playing</string>
+    <string name="dev_network">Network</string>
+    <string name="dev_network_detail">%1$s • %2$s • HLS=%3$s</string>
+    <string name="dev_online">Online</string>
+    <string name="dev_offline">Offline</string>
+    <string name="dev_metered">Metered</string>
+    <string name="dev_unmetered">Unmetered</string>
+    <string name="dev_track_id">Track ID</string>
+
+    <string name="dev_grp_jiosaavn">JioSaavn</string>
+    <string name="dev_jiosaavn_primary">Primary source (AAC 320K)</string>
+    <string name="dev_jiosaavn_primary_detail">Try JioSaavn before YouTube Music</string>
+    <string name="dev_jiosaavn_fallback">Album search fallback</string>
+    <string name="dev_jiosaavn_fallback_detail">Temp fix when search.getResults returns empty</string>
+
+    <string name="dev_grp_storage">Storage</string>
+    <string name="dev_audio_cache">Audio cache</string>
+    <string name="dev_audio_cache_detail">%1$s — tap to clear</string>
+    <string name="dev_audio_cache_cleared">Audio cache cleared</string>
+    <string name="dev_offline_downloads">Offline downloads</string>
+
+    <string name="dev_grp_log">Resolver Log (%1$d)</string>
+    <string name="dev_copy_logs">Copy logs</string>
+    <string name="dev_copy_logs_detail">Copy redacted stream resolver log</string>
+    <string name="dev_logs_copied">Logs copied</string>
+    <string name="dev_clear_logs">Clear logs</string>
+    <string name="dev_clear_logs_detail">Clear in-memory buffer</string>
+    <string name="dev_logs_cleared">Logs cleared</string>
+</resources>

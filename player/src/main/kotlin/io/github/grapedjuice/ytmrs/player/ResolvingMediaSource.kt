@@ -135,7 +135,9 @@ class ResolvingMediaSource(
                         }
                         if (db != null) services.loudness[id] = db else services.loudness.remove(id)
                         services.onLoudness?.invoke(id)
-                        services.sounds[id] = SoundStart.of(r, item.toTrack().duration, services.sources::nameOf)
+                        services.sounds[id] = SoundStart.of(r, item.toTrack().duration) { ext ->
+                            if (ext.provider == JioSaavnProvider.ID) "JioSaavn" else services.sources.nameOf(ext)
+                        }
                         childFor(found.looked, found.reading)
                     },
                     onFailure = { e -> failedChild(ResolveFailed(videoId, e)) },

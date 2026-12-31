@@ -94,11 +94,10 @@ internal val sections: List<SettingsSection> = listOf(
     motionSection,
 
     jamSection,
-    computerSection,
     connectionsSection,
-    discordSection,
 
     updatesSection,
+    developerSection,
     aboutSection,
     licensesSection,
 )

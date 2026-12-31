@@ -55,7 +55,6 @@ internal class PlayOnGroup(
 )
 
 private val playOnGroups: List<PlayOnGroup> = listOf(
-    computersGroup,
     speakersGroup,
 )
 

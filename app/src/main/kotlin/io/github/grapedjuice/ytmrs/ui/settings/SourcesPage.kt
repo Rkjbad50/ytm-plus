@@ -109,11 +109,16 @@ internal val sourcesSection = SettingsSection(
 @Composable
 private fun sourcesDetail(model: AppModel): String {
     val list by model.services.sources.list.list.collectAsState()
+    val jsOn by model.services.jioSaavn.enabled.collectAsState()
     val on = list.filter { it.enabled }
+    val names = buildList {
+        if (jsOn) add("JioSaavn")
+        on.forEach { add(it.name) }
+    }
     return sourcesWaiting(model) ?: when {
+        names.isNotEmpty() -> names.joinToString()
         list.isEmpty() -> stringResource(R.string.sources_row_none)
-        on.isEmpty() -> stringResource(R.string.sources_row_off)
-        else -> on.joinToString { it.name }
+        else -> stringResource(R.string.sources_row_off)
     }
 }
 
@@ -149,7 +154,25 @@ private fun SourcesPage(model: AppModel) {
     val downloads by sources.prefs.downloads.collectAsState()
     val mobile by sources.prefs.mobileData.collectAsState()
     val network = rememberLocalNetwork()
+    val jioSaavn = model.services.jioSaavn
+    val jsEnabled by jioSaavn.enabled.collectAsState()
+    val jsAlbumFallback by jioSaavn.albumFallback.collectAsState()
     Column {
+        Group(stringResource(R.string.sources_builtin)) {
+            Toggle(
+                stringResource(R.string.sources_jiosaavn),
+                stringResource(R.string.sources_jiosaavn_detail),
+                jsEnabled,
+            ) { jioSaavn.setEnabled(it) }
+            if (jsEnabled) {
+                Divider()
+                Toggle(
+                    stringResource(R.string.sources_jiosaavn_fallback),
+                    stringResource(R.string.sources_jiosaavn_fallback_detail),
+                    jsAlbumFallback,
+                ) { jioSaavn.setAlbumFallback(it) }
+            }
+        }
         if (waiting.isNotEmpty()) WaitingSources(sources, network, waiting)
         if (list.isEmpty()) {
             if (waiting.isEmpty()) Note(stringResource(R.string.sources_none))

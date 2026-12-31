@@ -65,8 +65,8 @@ class RateLimited(val minutes: Int) : IOException("rate limited for $minutes min
  */
 object UpdateCheck {
     /** Where the app's releases are. They can be read without signing in once the repository is public. */
-    const val REPO = "grapedjuice/aeri-mobile"
-    const val RELEASES_API = "https://api.github.com/repos/$REPO/releases"
+    const val REPO = ""
+    const val RELEASES_API = ""
     private const val NIGHTLY = "-nightly."
 
     /** A tag that is a version and nothing more. */
@@ -234,9 +234,10 @@ object UpdateCheck {
 
     /** One answer with releases, or null when the repository is not there. */
     private suspend fun releases(http: OkHttpClient, current: String, query: String, nowSec: Long): JsonArray? {
+        if (RELEASES_API.isBlank()) return null
         val request = Request.Builder()
             .url("$RELEASES_API?$query")
-            .header("User-Agent", "Aeri/$current")
+            .header("User-Agent", "YTMPlus/$current")
             .header("Accept", "application/vnd.github+json")
             .build()
         http.newCall(request).await(30_000L).use { r ->

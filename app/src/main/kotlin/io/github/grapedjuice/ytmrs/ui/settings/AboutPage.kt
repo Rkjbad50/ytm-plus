@@ -58,10 +58,6 @@ private fun AboutPage(model: AppModel) {
             Divider()
             NavRow(Icons.Shield, stringResource(R.string.license), stringResource(R.string.license_name)) { ui.go(Route.Settings(SettingsPage.Licenses)) }
             Divider()
-            NavRow(Icons.Code, stringResource(R.string.source_code), REPO.removePrefix("https://"), trailing = Icons.External) {
-                openInBrowser(context, REPO)
-            }
-            Divider()
             NavRow(Icons.CirclePlay, stringResource(R.string.steps_again), stringResource(R.string.steps_again_detail), chevron = false) {
                 model.firstSteps.start()
                 ui.nav.select(Tab.Home)
@@ -72,12 +68,12 @@ private fun AboutPage(model: AppModel) {
     }
 }
 
-/** The last thing on the page: the app icon, its name and its download count, null while it is counted. */
+/** The last thing on the page: the app icon and its name. */
 @Composable
 internal fun DownloadCounter(downloads: Long?) {
     val locale = LocalConfiguration.current.locales[0]
-    val text = if (downloads == null) {
-        stringResource(R.string.counting_downloads)
+    val text = if (downloads == null || downloads <= 0L) {
+        BuildConfig.APPLICATION_ID
     } else {
         val count = downloads.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
         pluralStringResource(R.plurals.downloads_and_counting, count, NumberFormat.getIntegerInstance(locale).format(downloads))
@@ -87,12 +83,8 @@ internal fun DownloadCounter(downloads: Long?) {
         verticalArrangement = Arrangement.spacedBy(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The app's ghost on its own, as on the desktop.
-        Image(painterResource(R.drawable.ghost), contentDescription = null, modifier = Modifier.size(44.dp))
+        Image(painterResource(R.drawable.ytmplus_icon), contentDescription = null, modifier = Modifier.size(52.dp))
         Text(stringResource(R.string.app_name), color = Ytm.text, fontSize = 17.sp, fontWeight = FontWeight.Bold)
         Text(text, color = Ytm.dim, fontSize = 13.sp, textAlign = TextAlign.Center)
     }
 }
-
-/** This app's own code. */
-private const val REPO = "https://github.com/grapedjuice/aeri-mobile"

@@ -43,10 +43,19 @@ class YtmServices private constructor(context: Context) {
 
     /** The player script's current version, solved with in QuickJS: for the signed-in clients whose URLs need it. */
     val scripts: PlayerScript = PlayerScript(http, QuickJsSolver(context))
-    val resolver: StreamResolver = StreamResolver(api, scripts = scripts, log = { android.util.Log.i("aeri", it) })
+    val resolver: StreamResolver = StreamResolver(api, scripts = scripts, log = {
+        android.util.Log.i("ytm-plus", it)
+        DevLog.add("YT", it)
+    })
 
-    /** Where songs' audio is looked for before YouTube. Nowhere, until something adds itself. */
-    internal val audio: AudioProviders = AudioProviders(log = { android.util.Log.w("aeri", it) })
+    /** Where songs' audio is looked for before YouTube. JioSaavn is registered first. */
+    internal val audio: AudioProviders = AudioProviders(log = {
+        android.util.Log.w("ytm-plus", it)
+        DevLog.add("Audio", it)
+    })
+
+    /** Built-in primary JioSaavn audio source (`AAC 320K`), with automatic fallback to YouTube Music. */
+    val jioSaavn: JioSaavnProvider = JioSaavnProvider(context, http).also { audio.add(it.provider) }
     val queueSettings: QueueSettings = QueueSettings(context)
     val playbackPrefs: PlaybackPrefs = PlaybackPrefs(context)
     val notificationPrefs: NotificationPrefs by lazy { NotificationPrefs(context) }

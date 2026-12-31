@@ -134,11 +134,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "app.aerimusic.android"
+        applicationId = "com.ytmplus.app"
         minSdk = 26
         targetSdk = 37
-        versionCode = appVersionCode
-        versionName = appVersion
+        versionCode = 1
+        versionName = "1.0.0"
         buildConfigField("String", "LASTFM_MASKED", "\"${lastFm.first}\"")
         buildConfigField("String", "LASTFM_PAD", "\"${lastFm.second}\"")
         buildConfigField("String", "LYRICS_KEY_MASKED", "\"${lyricsKey.first}\"")

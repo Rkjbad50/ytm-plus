@@ -69,8 +69,8 @@ private fun Header(model: AppModel) {
     }
 }
 
-/** The app's ghost. */
+/** The app's logo. */
 @Composable
 private fun Logo() {
-    Image(painterResource(R.drawable.ghost), contentDescription = null, modifier = Modifier.size(32.dp))
+    Image(painterResource(R.drawable.ytmplus_icon), contentDescription = null, modifier = Modifier.size(32.dp))
 }

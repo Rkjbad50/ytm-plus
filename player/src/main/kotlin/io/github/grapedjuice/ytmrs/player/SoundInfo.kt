@@ -42,7 +42,11 @@ internal class SoundStart(
         fun of(r: Resolved, seconds: Int?, name: (Resolved.External) -> String?): SoundStart = when (r) {
             is Resolved.File -> SoundStart(SoundOrigin.YouTube(r.stream.itag in PREMIUM), kbps(r.stream.size, r.stream.durationMs))
             is Resolved.Hls -> SoundStart(SoundOrigin.YouTube(premium = false), null)
-            is Resolved.External -> SoundStart(SoundOrigin.Source(name(r).orEmpty()), kbps(r.size ?: 0, (seconds ?: 0) * 1000L), r)
+            is Resolved.External -> SoundStart(
+                SoundOrigin.Source(name(r).orEmpty()),
+                kbps(r.size ?: 0, (seconds ?: 0) * 1000L) ?: r.bitrate,
+                r,
+            )
         }
 
         /** The average bitrate of [bytes] over [ms], or null when either isn't known. */
