@@ -204,6 +204,7 @@ internal val settingEntries: List<SettingEntry> = listOf(
     SettingEntry(SettingsPage.Updates, R.string.check_for_updates, "new version upgrade download install what's new skip latest github"),
     SettingEntry(SettingsPage.Updates, R.string.automatic_updates, "new version upgrade download"),
     SettingEntry(SettingsPage.Updates, R.string.update_wifi_only, "wifi updates mobile data cellular"),
+    SettingEntry(SettingsPage.Updates, R.string.update_view_releases, "github latest release download apk link browser"),
 
     // About
     SettingEntry(SettingsPage.About, R.string.version, "app number build"),

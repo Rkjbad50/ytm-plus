@@ -2,7 +2,9 @@ package io.github.grapedjuice.ytmrs.ui.settings
 
 import android.content.ActivityNotFoundException
 import android.content.Context
+import android.content.Intent
 import android.text.format.Formatter
+import androidx.core.net.toUri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -37,6 +39,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import io.github.grapedjuice.ytmrs.R
 import io.github.grapedjuice.ytmrs.innertube.update.ReleaseNotes
+import io.github.grapedjuice.ytmrs.innertube.update.UpdateCheck
 import io.github.grapedjuice.ytmrs.innertube.update.UpdateProblem
 import io.github.grapedjuice.ytmrs.player.UpdateState
 import io.github.grapedjuice.ytmrs.ui.AppModel
@@ -154,6 +157,17 @@ private fun UpdatesGroup(model: AppModel) {
         Toggle(stringResource(R.string.automatic_updates), stringResource(R.string.automatic_updates_detail), auto) { updates.setAuto(it) }
         Divider()
         Toggle(stringResource(R.string.update_wifi_only), stringResource(R.string.update_wifi_only_detail), wifiOnly, enabled = auto) { updates.setWifiOnly(it) }
+        if (UpdateCheck.REPO.isNotBlank()) {
+            Divider()
+            NavRow(Icons.Link, stringResource(R.string.update_view_releases), stringResource(R.string.update_view_releases_detail)) {
+                val url = "https://github.com/${UpdateCheck.REPO}/releases/latest"
+                try {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+                } catch (_: ActivityNotFoundException) {
+                    ui.toast(url)
+                }
+            }
+        }
     }
 }
 

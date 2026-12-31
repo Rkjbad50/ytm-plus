@@ -3,6 +3,8 @@
     <!-- Settings > Updates (more of its text is in strings.xml). -->
     <string name="update_wifi_only">Download on Wi-Fi only</string>
     <string name="update_wifi_only_detail">Automatic downloads wait for Wi-Fi. Update now uses any connection.</string>
+    <string name="update_view_releases">Latest releases</string>
+    <string name="update_view_releases_detail">Open GitHub releases page in browser</string>
     <string name="update_channel">Update channel</string>
     <string name="update_channel_detail">Nightly gets every new alpha build. Stable isn\'t available yet.</string>
     <string name="update_channel_stable">Stable</string>
