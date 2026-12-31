@@ -150,7 +150,7 @@ internal val settingEntries: List<SettingEntry> = listOf(
     SettingEntry(SettingsPage.Theme, R.string.look_mode, "dark light system black amoled night day", or = R.string.grp_look),
     SettingEntry(SettingsPage.Theme, R.string.color_source, "accent album art cover wallpaper material you dynamic colors"),
     SettingEntry(SettingsPage.Theme, R.string.color_wallpaper, "material you monet dynamic colors accent source", under = R.string.color_source, or = R.string.color_source),
-    SettingEntry(SettingsPage.Theme, R.string.color_cover, "default aeri accent cover dynamic colors source", under = R.string.color_source),
+    SettingEntry(SettingsPage.Theme, R.string.color_cover, "default ytm plus accent cover dynamic colors source", under = R.string.color_source),
     SettingEntry(SettingsPage.Theme, R.string.color_fixed, "pick own red accent colors source", under = R.string.color_source),
     SettingEntry(SettingsPage.CommunityThemes, R.string.community_themes, "browse gallery store more", on = SettingsPage.Theme),
     SettingEntry(SettingsPage.Theme, R.string.corner_size, "appearance rounded square round shape"),

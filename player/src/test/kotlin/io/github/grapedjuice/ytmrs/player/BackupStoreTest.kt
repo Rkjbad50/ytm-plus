@@ -583,17 +583,17 @@ class BackupNamesTest {
 
     @Test
     fun namesSortByTheirTime() {
-        assertEquals("aeri-backup-20261223-120005.zip", BackupNames.name(noon, auto = false))
-        assertEquals("aeri-backup-20261223-120005-auto.zip", BackupNames.name(noon, auto = true))
-        assertTrue(BackupNames.isBackup("aeri-backup-20261223-120005-auto (1).zip"))
-        assertFalse(BackupNames.isBackup("aeri-backup-20261223-120005-auto.zip.partial"))
+        assertEquals("ytm-plus-backup-20261223-120005.zip", BackupNames.name(noon, auto = false))
+        assertEquals("ytm-plus-backup-20261223-120005-auto.zip", BackupNames.name(noon, auto = true))
+        assertTrue(BackupNames.isBackup("ytm-plus-backup-20261223-120005-auto (1).zip"))
+        assertFalse(BackupNames.isBackup("ytm-plus-backup-20261223-120005-auto.zip.partial"))
         assertFalse(BackupNames.isBackup("notes.zip"))
     }
 
     @Test
     fun onlyTheOldestAutomaticOnesGo() {
         val auto = (1..7).map { BackupNames.name(noon.plusDays(it * 7L), auto = true) }
-        val others = listOf(BackupNames.name(noon.minusYears(1), auto = false), "aeri-backup-20200101-000000-auto (1).zip", "holiday.jpg")
+        val others = listOf(BackupNames.name(noon.minusYears(1), auto = false), "ytm-plus-backup-20200101-000000-auto (1).zip", "holiday.jpg")
         assertEquals(auto.take(2), BackupNames.toDelete((auto + others).shuffled(), keep = 5))
         assertEquals(emptyList(), BackupNames.toDelete(auto.take(5) + others, keep = 5))
         // Never the one just written.

@@ -25,13 +25,13 @@ object BackupNames {
 
     private val stamp: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")
     private const val PARTIAL = ".partial"
-    private val automatic = Regex("""aeri-backup-(\d{8}-\d{6})-auto\.zip""")
+    private val automatic = Regex("""ytm-plus-backup-(\d{8}-\d{6})-auto\.zip""")
 
     /** With the " (1)" Android puts in a name that is taken. */
-    private val ours = Regex("""aeri-backup-\d{8}-\d{6}(?:-auto)?(?: \(\d+\))?\.zip""")
-    private val unfinished = Regex("""aeri-backup-(\d{8}-\d{6})(?:-auto)?\.zip(?: \(\d+\))?\.partial""")
+    private val ours = Regex("""(?:ytm-plus|aeri)-backup-\d{8}-\d{6}(?:-auto)?(?: \(\d+\))?\.zip""")
+    private val unfinished = Regex("""ytm-plus-backup-(\d{8}-\d{6})(?:-auto)?\.zip(?: \(\d+\))?\.partial""")
 
-    fun name(at: LocalDateTime, auto: Boolean): String = "aeri-backup-${at.format(stamp)}${if (auto) "-auto" else ""}.zip"
+    fun name(at: LocalDateTime, auto: Boolean): String = "ytm-plus-backup-${at.format(stamp)}${if (auto) "-auto" else ""}.zip"
 
     /** What [name] is written as until it is whole: a file left by a backup cut off is then never taken for one. */
     fun partial(name: String): String = name + PARTIAL

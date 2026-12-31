@@ -25,7 +25,7 @@ class UpdateDownload(
     private val files = GitHubFiles(http, userAgent)
 
     /** Where the finished package of [u] is, or will be. */
-    fun apk(u: Update): File = File(dir(), "aeri-${safe(u.version)}.apk")
+    fun apk(u: Update): File = File(dir(), "ytm-plus-${safe(u.version)}.apk")
 
     /** Removes every package and unfinished download. */
     fun clear() {
@@ -41,7 +41,7 @@ class UpdateDownload(
         val sum = sum(u)
         val apk = apk(u)
         // Named after its checksum too, so it is never finished with another file's bytes.
-        val part = File(dir(), "aeri-${safe(u.version)}-${sum.take(16)}.part")
+        val part = File(dir(), "ytm-plus-${safe(u.version)}-${sum.take(16)}.part")
         if (!dir().isDirectory && !dir().mkdirs()) throw UpdateError(UpdateProblem.Space)
         dir().listFiles()?.forEach { if (it != apk && it != part) it.deleteRecursively() }
         if (apk.isFile) {

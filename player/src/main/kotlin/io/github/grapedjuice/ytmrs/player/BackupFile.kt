@@ -222,7 +222,7 @@ internal object BackupZip {
         }
         if (found.isEmpty()) throw BackupError(BackupProblem.NotABackup)
         val info = TrackJson.read(File(into, BackupParts.INFO).readText())
-        if (info["app"].str != APP) throw BackupError(BackupProblem.NotABackup)
+        if (info["app"].str != APP && info["app"].str != LEGACY_APP) throw BackupError(BackupProblem.NotABackup)
         if ((info["format"].long ?: 0) > BackupParts.FORMAT) throw BackupError(BackupProblem.Newer)
         val parts = BackupParts.named(info)
         if (parts.any { it !in found }) throw BackupError(BackupProblem.Damaged)
@@ -232,7 +232,8 @@ internal object BackupZip {
         return if (BackupParts.SIGN_INS in parts) signIns as JsonObject else null
     }
 
-    const val APP = "aeri-android"
+    const val APP = "ytm-plus-android"
+    private const val LEGACY_APP = "aeri-android"
 }
 
 /** Takes what is not wanted. */
